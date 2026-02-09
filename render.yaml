@@ -1,0 +1,59 @@
+services:
+  # The Monolith Application (NestJS + React)
+  - type: web
+    name: alphagravity
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DB_TYPE
+        value: postgres
+      - key: DB_HOST
+        fromDatabase:
+          name: alphagravity-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: alphagravity-db
+          property: port
+      - key: DB_USERNAME
+        fromDatabase:
+          name: alphagravity-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: alphagravity-db
+          property: password
+      - key: DB_DATABASE
+        fromDatabase:
+          name: alphagravity-db
+          property: database
+      - key: REDIS_HOST
+        fromService:
+          type: redis
+          name: alphagravity-redis
+          property: host
+      - key: REDIS_PORT
+        fromService:
+          type: redis
+          name: alphagravity-redis
+          property: port
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false # User must enter this in dashboard
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_ID
+        sync: false
+
+databases:
+  - name: alphagravity-db
+    databaseName: alphagravity
+    user: alpha_user
+    plan: free # 90 days usage
+    audit: false
+
+  - name: alphagravity-redis
+    plan: free # Redis free tier
